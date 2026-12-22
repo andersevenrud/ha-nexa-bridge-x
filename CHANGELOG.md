@@ -1,5 +1,13 @@
 # Changelog
 
+## [v1.10.0] - 2026-12-22
+### :sparkles: New Features
+- [`21fdcb6`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/21fdcb6be853fa995fcb8d74a2f1d3ab88f8d3d2) - **i18n**: add German translations for nexa_bridge_x *(PR [#59](https://github.com/andersevenrud/ha-nexa-bridge-x/pull/59) by [@lejacobdev](https://github.com/lejacobdev))*
+
+### :wrench: Chores
+- [`2da65a1`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/2da65a1c9960e10eebff414e49fc39832b60b1c2) - add kofi link *(commit by [@andersevenrud](https://github.com/andersevenrud))*
+
+
 ## [v1.9.2] - 2025-11-20
 ### :wrench: Chores
 - [`48fefc6`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/48fefc61892ed62f7df68ee6428e94f49507c56a) - **hacs**: add countries to config *(commit by [@andersevenrud](https://github.com/andersevenrud))*
@@ -469,3 +477,4 @@
 [v1.9.0]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.8.1...v1.9.0
 [v1.9.1]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.9.0...v1.9.1
 [v1.9.2]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.9.1...v1.9.2
+[v1.10.0]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.9.2...v1.10.0

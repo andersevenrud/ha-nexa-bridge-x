@@ -54,7 +54,7 @@ NexaWebsocketMessage = str
 NexaWebsocketData = Any
 
 
-def is_capable_of(node: NexaNode, items: list(str)) -> bool:
+def is_capable_of(node: NexaNode, items: list[str]) -> bool:
     """Check if given capability is available"""
     return any(cap for cap in items if cap in node.capabilities)
 
@@ -138,8 +138,8 @@ class NexaWebSocket:
     host: str
     stopping: bool = False
     task = None
-    ws: aiohttp.ws | None = None
-    session: aiohttp.session | None = None
+    ws: aiohttp.ClientWebSocketResponse | None = None
+    session: aiohttp.ClientSession | None = None
 
     def __init__(
         self,
@@ -284,7 +284,7 @@ class NexaApi:
         method: str,
         endpoint: str,
         body: Any = None
-    ) -> Response:
+    ) -> Any:
         """Performs a request"""
         url = "http://%s/v1/%s" % (self.host, endpoint or "")
 
@@ -504,7 +504,7 @@ class NexaNode:
         name: str,
         new_value: NexaNodeValueType,
         new_time: str
-    ) -> None:
+    ) -> dict[str, Any] | None:
         """Creates an internal event"""
         if name == "customEvent":
             return {
@@ -667,7 +667,7 @@ class NexaCoordinator(DataUpdateCoordinator):
                 #self.async_set_updated_data(self.data)
                 self.async_update_listeners()
 
-    async def _async_update_data(self) -> None:
+    async def _async_update_data(self) -> NexaData:
         """Update data by pulling in the background"""
         try:
             timeout = POLL_TIMEOUT if self.has_polled else DISCOVERY_TIMEOUT

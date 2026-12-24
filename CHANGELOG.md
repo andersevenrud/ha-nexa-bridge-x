@@ -1,5 +1,13 @@
 # Changelog
 
+## [v1.10.1] - 2026-12-24
+### :bug: Bug Fixes
+- [`38d52b2`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/38d52b210eaf98a158a4a2b5cd0204de74ea43d9) - **i18n**: add missing space in discovery description *(commit by [@andersevenrud](https://github.com/andersevenrud))*
+
+### :recycle: Refactors
+- [`241ddeb`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/241ddeba82f63379205348043013b3e45a14923c) - correct type annotations and remove redundant conditions *(commit by [@andersevenrud](https://github.com/andersevenrud))*
+
+
 ## [v1.10.0] - 2026-12-22
 ### :sparkles: New Features
 - [`21fdcb6`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/21fdcb6be853fa995fcb8d74a2f1d3ab88f8d3d2) - **i18n**: add German translations for nexa_bridge_x *(PR [#59](https://github.com/andersevenrud/ha-nexa-bridge-x/pull/59) by [@lejacobdev](https://github.com/lejacobdev))*
@@ -478,3 +486,4 @@
 [v1.9.1]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.9.0...v1.9.1
 [v1.9.2]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.9.1...v1.9.2
 [v1.10.0]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.9.2...v1.10.0
+[v1.10.1]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.10.0...v1.10.1

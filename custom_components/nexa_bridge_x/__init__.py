@@ -46,6 +46,23 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     except (NexaApiError, httpx.HTTPError) as err:
         raise ConfigEntryNotReady(f"Unable to connect to bridge: {err}") from err
 
+    # Nodes link to the bridge by device id, so it has to be registered before
+    # the platforms are set up. Legacy bridges have no device of their own.
+    coordinator = platform.coordinator
+    if not coordinator.legacy:
+        info = coordinator.data.info
+        bridge = dr.async_get(hass).async_get_or_create(
+            config_entry_id=entry.entry_id,
+            identifiers={(DOMAIN, entry.entry_id)},
+            manufacturer="Nexa",
+            entry_type=dr.DeviceEntryType.SERVICE,
+            model=info.model,
+            name=info.name,
+            sw_version=info.version,
+            configuration_url=f"http://{platform.api.host}",
+        )
+        coordinator.bridge_device_id = bridge.id
+
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
     return True

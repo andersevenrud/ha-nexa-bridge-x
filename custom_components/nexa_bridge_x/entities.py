@@ -85,7 +85,7 @@ class NexaNodeEntity(NexaEntity):
 
         self._attr_device_info = DeviceInfo(
             name=name,
-            via_device=(DOMAIN, coordinator.config_entry.entry_id),
+            via_device_id=coordinator.bridge_device_id,
             identifiers={
                 (DOMAIN, node.id)
             }

@@ -652,6 +652,7 @@ class NexaCoordinator(DataUpdateCoordinator):
         self.legacy = legacy
         self.hass = hass
         self.has_polled = False
+        self.bridge_device_id: str | None = None
 
     def get_node_by_id(self, node_id: str) -> NexaNode | None:
         """Gets node by id"""

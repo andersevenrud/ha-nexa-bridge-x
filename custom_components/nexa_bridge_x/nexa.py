@@ -38,7 +38,6 @@ import asyncio
 import aiohttp
 import json
 import logging
-import async_timeout
 import httpx
 
 _LOGGER = logging.getLogger(__name__)
@@ -674,7 +673,7 @@ class NexaCoordinator(DataUpdateCoordinator):
             timeout = POLL_TIMEOUT if self.has_polled else DISCOVERY_TIMEOUT
             skip = False if FORCE_NODE_POLL else self.has_polled
 
-            async with async_timeout.timeout(timeout):
+            async with asyncio.timeout(timeout):
                 results = await asyncio.gather(*[
                     self.api.fetch_info(),
                     self.api.fetch_nodes(skip),

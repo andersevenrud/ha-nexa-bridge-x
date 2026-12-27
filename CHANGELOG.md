@@ -1,5 +1,13 @@
 # Changelog
 
+## [v1.10.2] - 2026-12-27
+### :bug: Bug Fixes
+- [`a419231`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/a4192319150e6d05019b746a695520a7d220e174) - detect and recover from dead websocket connections *(commit by [@andersevenrud](https://github.com/andersevenrud))*
+
+### :recycle: Refactors
+- [`80e6876`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/80e6876777511938e09867013add3ca12ae99db8) - replace async_timeout with asyncio.timeout *(commit by [@andersevenrud](https://github.com/andersevenrud))*
+
+
 ## [v1.10.1] - 2026-12-24
 ### :bug: Bug Fixes
 - [`38d52b2`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/38d52b210eaf98a158a4a2b5cd0204de74ea43d9) - **i18n**: add missing space in discovery description *(commit by [@andersevenrud](https://github.com/andersevenrud))*
@@ -487,3 +495,4 @@
 [v1.9.2]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.9.1...v1.9.2
 [v1.10.0]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.9.2...v1.10.0
 [v1.10.1]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.10.0...v1.10.1
+[v1.10.2]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.10.1...v1.10.2

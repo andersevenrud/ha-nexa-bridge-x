@@ -46,6 +46,9 @@ DEFAULT_PASSWORD = "nexa"
 # Nexa API websocket port
 WS_PORT = 8887
 
+# How often to ping the websocket to detect a dead connection
+WS_HEARTBEAT = 30
+
 # Always use Basic auth instead of Digest
 HTTP_BASIC_AUTH = False
 

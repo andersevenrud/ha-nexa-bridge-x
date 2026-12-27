@@ -28,6 +28,7 @@ from .const import (
     CALL_TIMEOUT,
     RECONNECT_SLEEP,
     WS_PORT,
+    WS_HEARTBEAT,
     HTTP_BASIC_AUTH,
     FORCE_NODE_ENUM,
     FORCE_NODE_POLL
@@ -197,7 +198,7 @@ class NexaWebSocket:
                 self.session = session
 
                 try:
-                    async with session.ws_connect(url) as ws:
+                    async with session.ws_connect(url, heartbeat=WS_HEARTBEAT) as ws:
                         self.ws = ws
 
                         async for msg in self.ws:

@@ -21,6 +21,7 @@ Makes it possible to view and control devices set up in the Nexa App/Web UI.
 * Control dimmer levels
 * Control lights (Hue, Trådfri, Twinkly)
 * Control media player (Sonos)
+* Ring bells (chimes)
 
 ## Installation
 

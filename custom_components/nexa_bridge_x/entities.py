@@ -325,3 +325,19 @@ class NexaMotorButtonEntity(NexaNodeEntity, ButtonEntity):
 
     async def _api_call(self, cap: str, value: NexaNodeValueType):
         await self.coordinator.api.node_call(self.id, cap, value)
+
+
+class NexaBellButtonEntity(NexaNodeEntity, ButtonEntity):
+    """Entity for ringing a bell (chime)"""
+
+    def __init__(self, coordinator: DataUpdateCoordinator, node: NexaNode):
+        _LOGGER.info("Found bell %s: %s", node.id, node.name)
+        super().__init__(node, coordinator)
+        self.id = node.id
+        self._attr_name = "Ring"
+        self._attr_unique_id = f"bell_button_{node.id}"
+        self._attr_icon = "mdi:bell-ring"
+
+    async def async_press(self) -> None:
+        """Ring the bell"""
+        await self.coordinator.api.node_call(self.id, "bell", True)

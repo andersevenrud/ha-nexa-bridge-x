@@ -598,6 +598,10 @@ class NexaNode:
         """If this is a motor"""
         return "motor" in self.capabilities
 
+    def is_bell(self) -> bool:
+        """If this is a bell (chime)"""
+        return "bell" in self.capabilities
+
 
 class NexaData:
     """Model for polled data"""

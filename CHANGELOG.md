@@ -1,5 +1,19 @@
 # Changelog
 
+## [v1.13.1] - 2026-12-28
+### :bug: Bug Fixes
+- [`1ef9214`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/1ef92149c6e68f3f2d56db0a1877b8ebbe4a2a09) - **config_flow**: distinguish connection errors from invalid auth *(commit by [@andersevenrud](https://github.com/andersevenrud))*
+- [`577532c`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/577532ca487a40f66349d5aafd83f9dc570fd321) - **config_flow**: detect legacy bridge from system type on discovery *(commit by [@andersevenrud](https://github.com/andersevenrud))*
+- [`622af7a`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/622af7a49e2057d77e9ba63911dea1766a9fce6b) - do not reconnect websocket after unloading *(commit by [@andersevenrud](https://github.com/andersevenrud))*
+- [`f8d34a8`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/f8d34a81cf18676ffa0e70f65065eea7654968ad) - update devices that had no value on startup *(commit by [@andersevenrud](https://github.com/andersevenrud))*
+- [`9167397`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/9167397c194541c1d64360bd72aa0724d3459b27) - retry setup when the bridge is unavailable *(commit by [@andersevenrud](https://github.com/andersevenrud))*
+- [`b1cb0d6`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/b1cb0d686fb292a0937bd46e36e979a25bda229f) - handle dimmers without a reported level *(commit by [@andersevenrud](https://github.com/andersevenrud))*
+- [`c3a6bb1`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/c3a6bb13c108cbaafd2777e101ea7ba6d7e62cca) - update timestamp when setting values from polling *(commit by [@andersevenrud](https://github.com/andersevenrud))*
+
+### :recycle: Refactors
+- [`b4617e8`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/b4617e8655684a20a9206ecfe8c5cbf6c0b7fe54) - correct ignore tuple and custom events default *(commit by [@andersevenrud](https://github.com/andersevenrud))*
+
+
 ## [v1.13.0] - 2026-12-28
 ### :sparkles: New Features
 - [`e8abaaf`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/e8abaaf412db52175e57c12426e45f399683a0da) - fire event when a remote button is pressed *(commit by [@andersevenrud](https://github.com/andersevenrud))*
@@ -517,3 +531,4 @@
 [v1.11.0]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.10.2...v1.11.0
 [v1.12.0]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.11.0...v1.12.0
 [v1.13.0]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.12.0...v1.13.0
+[v1.13.1]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.13.0...v1.13.1

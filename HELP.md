@@ -22,6 +22,11 @@ Ensure that you're connecting to the correct IP and with the correct credentials
 
 > The factory login is `nexa` / `nexa`.
 
+## My bridge got a new IP address
+
+Choose `Reconfigure` from the hamburger menu on the integration page and enter the new address.
+Your devices, entities and automations are kept.
+
 ## I don't see any sensor values
 
 If you have registered a new device in the App/Web UI you have to reload the integration first.

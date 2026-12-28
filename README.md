@@ -27,7 +27,12 @@ Makes it possible to view and control devices set up in the Nexa App/Web UI.
 
 ### Managed
 
-Installation is easiest using [HACS](https://hacs.xyz/):
+Installation is easiest using the [Marketplace](https://www.home-assistant.io/integrations/marketplace),
+which is built into Home Assistant 2026.11 and later:
+
+[![Open your Home Assistant instance and open this repository inside the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=andersevenrud&repository=ha-nexa-bridge-x&category=integration)
+
+On older versions, use [HACS](https://hacs.xyz/):
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=andersevenrud&repository=ha-nexa-bridge-x).
 

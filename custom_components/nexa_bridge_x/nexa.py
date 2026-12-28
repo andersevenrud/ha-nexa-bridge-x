@@ -240,6 +240,9 @@ class NexaWebSocket:
         if reconnect:
             await asyncio.sleep(RECONNECT_SLEEP)
 
+            if self.stopping:
+                return
+
         self.task = asyncio.create_task(self.run(url))
 
 

@@ -30,5 +30,17 @@
                 "description": "Möchtest du {host} einrichten?"
             }
         }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "long_names": "Bridge-Name und Entitätstyp in Namen verwenden"
+                },
+                "data_description": {
+                    "long_names": "Wenn deaktiviert, heißt „Nexa Bridge X Küche Switch“ nur noch „Küche“. Bestehende Entitäts-IDs werden nicht geändert."
+                }
+            }
+        }
     }
 }

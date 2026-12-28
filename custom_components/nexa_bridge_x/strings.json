@@ -30,5 +30,17 @@
       "already_configured": "[%key:common::config_flow::abort::already_configured_device%]",
       "reconfigure_successful": "[%key:common::config_flow::abort::reconfigure_successful%]"
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "long_names": "Include bridge name and entity type in names"
+        },
+        "data_description": {
+          "long_names": "When turned off, \"Nexa Bridge X Kitchen Switch\" is named \"Kitchen\". Existing entity IDs are not changed."
+        }
+      }
+    }
   }
 }

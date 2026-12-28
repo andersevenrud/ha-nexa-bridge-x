@@ -30,5 +30,17 @@
                 "description": "Do you want to set up {host}?"
             }
         }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "long_names": "Include bridge name and entity type in names"
+                },
+                "data_description": {
+                    "long_names": "When turned off, \"Nexa Bridge X Kitchen Switch\" is named \"Kitchen\". Existing entity IDs are not changed."
+                }
+            }
+        }
     }
 }

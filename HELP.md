@@ -27,6 +27,15 @@ Ensure that you're connecting to the correct IP and with the correct credentials
 Choose `Reconfigure` from the hamburger menu on the integration page and enter the new address.
 Your devices, entities and automations are kept.
 
+## Can I get shorter names ?
+
+By default the names include the name of the bridge and the type of entity, for example
+"Nexa Bridge X Kitchen Switch". Choose `Configure` on the integration page and turn off
+"Include bridge name and entity type in names" to get just "Kitchen".
+
+This applies to switches, lights and media players. Other entities, like sensors, only lose the
+bridge name. Existing entity IDs and names you have set yourself are not changed.
+
 ## I don't see any sensor values
 
 If you have registered a new device in the App/Web UI you have to reload the integration first.

@@ -137,7 +137,6 @@ class NexaBridgeXFlowHandler(ConfigFlow, domain=DOMAIN):
         host: str = discovery_info.host
         username: str = DEFAULT_USERNAME
         password: str = DEFAULT_PASSWORD
-        is_legacy: bool = "nexabridge2" not in uid
 
         await self.async_set_unique_id(uid.upper())
 
@@ -146,8 +145,11 @@ class NexaBridgeXFlowHandler(ConfigFlow, domain=DOMAIN):
         })
 
         try:
-            api = NexaApi(self.hass, host, 'nexa', 'nexa', is_legacy)
-            info = await api.test_connection()
+            api = NexaApi(self.hass, host, username, password, False)
+            info = await api.fetch_info()
+            is_legacy: bool = info.get("systemType") == "Bridge1"
+            api.legacy = is_legacy
+            await api.test_connection()
         except Exception:  # pylint: disable=broad-except
             return self.async_abort(reason="unknown")
 

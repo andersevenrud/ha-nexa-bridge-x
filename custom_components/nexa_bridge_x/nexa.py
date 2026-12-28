@@ -561,6 +561,8 @@ class NexaNode:
                     else:
                         _LOGGER.debug("[%s] Ignoring '%s' from node ", self.id, current_value.name)
                     break
+            else:
+                self.values.append(new_value)
 
     def set_value(
         self,
@@ -578,6 +580,11 @@ class NexaNode:
                 else:
                     _LOGGER.debug("[%s] Ignoring '%s' from value", self.id, name)
                 break
+        else:
+            if name in self.capabilities:
+                self.values.append(
+                    NexaNodeValue(name, new_value, new_value, new_time)
+                )
 
     def get_value(self, name: str) -> NexaNodeValueType | None:
         """Get current state value"""

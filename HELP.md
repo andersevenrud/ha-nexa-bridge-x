@@ -68,6 +68,25 @@ triggers:
 The node ID can be found by listening to `nexa_bridge_x_custom_event` in
 `Developer tools -> Events` while pushing the button.
 
+## How do I use my remote control ?
+
+The binary sensor only changes when you go from on to off or the other way around, so pushing
+the same button several times is not noticeable. Use the event `nexa_bridge_x_custom_event`
+with `type` set to `button` for automation instead. It is fired on every push, and `value` is
+`true` for on and `false` for off:
+
+```yaml
+triggers:
+  - trigger: event
+    event_type: nexa_bridge_x_custom_event
+    event_data:
+      device_id: <node id from the bridge>
+      type: button
+      value: true
+```
+
+The node ID can be found in the same way as for the doorbell push button above.
+
 ## I'm still having issues. Help!
 
 Create a [new issue on github](https://github.com/andersevenrud/ha-nexa-bridge-x/issues/new)

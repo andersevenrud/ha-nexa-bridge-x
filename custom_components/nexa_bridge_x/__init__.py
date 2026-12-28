@@ -9,9 +9,15 @@ from __future__ import annotations
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers import device_registry as dr
-from .nexa import NexaPlatform
+from .nexa import (
+    NexaApiAuthorizationError,
+    NexaApiError,
+    NexaPlatform,
+)
 from .const import DOMAIN
+import httpx
 import logging
 
 PLATFORMS: list[Platform] = [
@@ -33,7 +39,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     platform = NexaPlatform(hass, entry)
     hass.data[DOMAIN][entry.entry_id] = platform
 
-    await platform.init()
+    try:
+        await platform.init()
+    except NexaApiAuthorizationError:
+        raise
+    except (NexaApiError, httpx.HTTPError) as err:
+        raise ConfigEntryNotReady(f"Unable to connect to bridge: {err}") from err
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 

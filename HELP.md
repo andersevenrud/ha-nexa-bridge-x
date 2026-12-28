@@ -37,6 +37,14 @@ Note that the Nexa Bridge in some cases does not expose all of your sensor value
 a regular z-wave interface, but a custom API. There is an issue that tracks
 [tested devices](https://github.com/andersevenrud/ha-nexa-bridge-x/issues/6).
 
+## How do I remove devices that no longer exist ?
+
+Reload the integration after removing the device from the App/Web UI. You can then delete it
+from the hamburger menu on the device page.
+
+Home Assistant shows the delete option for all devices, but the request is rejected if the
+device still exists on the bridge.
+
 ## How do I use my stateless switches ?
 
 You should be able to use the events `nexa_bridge_x_custom_event` for automation

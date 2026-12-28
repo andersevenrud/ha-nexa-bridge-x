@@ -512,6 +512,14 @@ class NexaNode:
                 "type": new_value
             }
 
+        # Push buttons only ever report True, so the entity state does not
+        # change after the first press. Fire an event for every press instead.
+        if name == "notificationPushButton" and new_value:
+            return {
+                "device_id": self.id,
+                "type": "pushButton"
+            }
+
         return None
 
     def get_binary_capabilities(self) -> list[str]:

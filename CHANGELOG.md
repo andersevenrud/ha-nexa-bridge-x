@@ -1,5 +1,11 @@
 # Changelog
 
+## [v1.12.0] - 2026-12-28
+### :sparkles: New Features
+- [`19eba65`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/19eba654086999cce22ac7951ff2813dc11650b1) - **config_flow**: support reconfiguring host and credentials *(commit by [@carestad](https://github.com/carestad))*
+- [`9e7e557`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/9e7e5573f44f9b185931fc8958edea4a1c5c327f) - allow removing devices that no longer exist on the bridge *(commit by [@carestad](https://github.com/carestad))*
+
+
 ## [v1.11.0] - 2026-12-28
 ### :sparkles: New Features
 - [`b5978d7`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/b5978d7775beeb87c2496c181526fb85e996f837) - fire event when a push button is pressed *(commit by [@carestad](https://github.com/carestad))*
@@ -503,3 +509,4 @@
 [v1.10.1]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.10.0...v1.10.1
 [v1.10.2]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.10.1...v1.10.2
 [v1.11.0]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.10.2...v1.11.0
+[v1.12.0]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.11.0...v1.12.0

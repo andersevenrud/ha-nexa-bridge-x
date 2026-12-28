@@ -10,6 +10,7 @@ from __future__ import annotations
 import logging
 from typing import Any
 
+import httpx
 import voluptuous as vol
 
 from homeassistant.components import zeroconf
@@ -18,7 +19,11 @@ from homeassistant.config_entries import ConfigFlow
 from homeassistant.data_entry_flow import FlowResult
 from homeassistant.exceptions import HomeAssistantError
 
-from .nexa import NexaApi
+from .nexa import (
+    NexaApi,
+    NexaApiAuthorizationError,
+    NexaApiError,
+)
 from .const import (
     DOMAIN,
     DEFAULT_USERNAME,
@@ -46,8 +51,10 @@ async def validate_input(hass: HomeAssistant, data: dict[str, Any]) -> dict[str,
     try:
         api = NexaApi(hass, data["host"], data["username"], data["password"], data["legacy"])
         info = await api.test_connection()
-    except Exception:
-        raise InvalidAuth
+    except NexaApiAuthorizationError as err:
+        raise InvalidAuth from err
+    except (NexaApiError, httpx.HTTPError) as err:
+        raise CannotConnect from err
 
     return {"title": info["name"]}
 

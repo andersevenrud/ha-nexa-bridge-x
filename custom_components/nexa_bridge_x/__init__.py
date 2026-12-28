@@ -9,6 +9,7 @@ from __future__ import annotations
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import device_registry as dr
 from .nexa import NexaPlatform
 from .const import DOMAIN
 import logging
@@ -51,3 +52,22 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             await platform.destroy()
 
     return unload_ok
+
+
+async def async_remove_config_entry_device(
+    hass: HomeAssistant,
+    entry: ConfigEntry,
+    device_entry: dr.DeviceEntry
+) -> bool:
+    """Allow removal of devices that no longer exist on the bridge"""
+    platform = hass.data.get(DOMAIN, {}).get(entry.entry_id)
+    if not platform or not platform.coordinator.data:
+        return False
+
+    active = {entry.entry_id}
+    active.update(str(node.id) for node in platform.coordinator.data.nodes)
+
+    return not any(
+        identifier[0] == DOMAIN and str(identifier[1]) in active
+        for identifier in device_entry.identifiers
+    )

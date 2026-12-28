@@ -70,7 +70,7 @@ def values_from_events(node: NexaNodeData, legacy: bool) -> list[NexaNodeValue]:
     """Creates a list of node values based on node data"""
     prev_key = legacy and "value" or "prevValue"
     keys = (prev_key, "value", "time")
-    ignores = ("methodCall")
+    ignores = ("methodCall",)
     values = []
 
     if "lastEvents" in node:
@@ -484,13 +484,14 @@ class NexaNode:
     name: str
     capabilities: list[str]
     values: list[NexaNodeValue]
-    custom_events: list[str] = []
+    custom_events: list[str]
 
     def __init__(self, node: NexaNodeData, legacy: bool):
         self.id = node["id"]
         self.name = "name" in node and node["name"] or str(node["id"])
         self.capabilities = node["capabilities"]
         self.values = values_from_events(node, legacy)
+        self.custom_events = []
 
         if "extraInfo" in node:
             if "customEvents" in node["extraInfo"]:

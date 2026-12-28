@@ -1,5 +1,11 @@
 # Changelog
 
+## [v1.11.0] - 2026-12-28
+### :sparkles: New Features
+- [`b5978d7`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/b5978d7775beeb87c2496c181526fb85e996f837) - fire event when a push button is pressed *(commit by [@carestad](https://github.com/carestad))*
+- [`694c6fd`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/694c6fd049890412095aef5485ad371de2643c9d) - add button for ringing a bell *(commit by [@carestad](https://github.com/carestad))*
+
+
 ## [v1.10.2] - 2026-12-27
 ### :bug: Bug Fixes
 - [`a419231`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/a4192319150e6d05019b746a695520a7d220e174) - detect and recover from dead websocket connections *(commit by [@andersevenrud](https://github.com/andersevenrud))*
@@ -496,3 +502,4 @@
 [v1.10.0]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.9.2...v1.10.0
 [v1.10.1]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.10.0...v1.10.1
 [v1.10.2]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.10.1...v1.10.2
+[v1.11.0]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.10.2...v1.11.0

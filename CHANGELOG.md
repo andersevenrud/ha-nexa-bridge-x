@@ -1,5 +1,11 @@
 # Changelog
 
+## [v1.13.0] - 2026-12-28
+### :sparkles: New Features
+- [`e8abaaf`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/e8abaaf412db52175e57c12426e45f399683a0da) - fire event when a remote button is pressed *(commit by [@andersevenrud](https://github.com/andersevenrud))*
+  - :arrow_lower_right: *addresses issue [#73](https://github.com/andersevenrud/ha-nexa-bridge-x/issues/73) opened by [@NordicPT](https://github.com/NordicPT)*
+
+
 ## [v1.12.0] - 2026-12-28
 ### :sparkles: New Features
 - [`19eba65`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/19eba654086999cce22ac7951ff2813dc11650b1) - **config_flow**: support reconfiguring host and credentials *(commit by [@carestad](https://github.com/carestad))*
@@ -510,3 +516,4 @@
 [v1.10.2]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.10.1...v1.10.2
 [v1.11.0]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.10.2...v1.11.0
 [v1.12.0]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.11.0...v1.12.0
+[v1.13.0]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.12.0...v1.13.0

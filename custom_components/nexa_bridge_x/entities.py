@@ -276,7 +276,11 @@ class NexaMediaPlayerEntity(NexaNodeEntity, MediaPlayerEntity):
             else:
                 self._attr_state = MediaPlayerState.PAUSED
 
-            self._attr_volume_level = node.get_value("mediaVolume")
+            volume = node.get_value("mediaVolume")
+            if volume is not None:
+                volume = volume / 100
+
+            self._attr_volume_level = volume
             self._attr_is_volume_muted = node.get_value("mediaMute")
 
             self.async_write_ha_state()

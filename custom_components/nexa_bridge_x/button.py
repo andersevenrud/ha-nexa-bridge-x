@@ -10,7 +10,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.config_entries import ConfigEntry
 from .const import DOMAIN
-from .entities import NexaMotorButtonEntity
+from .entities import NexaBellButtonEntity, NexaMotorButtonEntity
 
 COMMANDS = (
     {"command": "up", "label": "Up", "icon": "mdi:arrow-up"},
@@ -40,3 +40,9 @@ async def async_setup_entry(
     )
 
     async_add_entities(entities)
+
+    async_add_entities(
+        NexaBellButtonEntity(coordinator, node)
+        for node in coordinator.data.nodes
+        if node.is_bell()
+    )

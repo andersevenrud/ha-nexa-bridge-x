@@ -37,6 +37,24 @@ a regular z-wave interface, but a custom API. There is an issue that tracks
 You should be able to use the events `nexa_bridge_x_custom_event` for automation
 where the `type` field contains the event from the device.
 
+## How do I use my doorbell push button ?
+
+The bridge only reports when the button is pushed, never when it is released, so the
+binary sensor stays on after the first push. Use the event `nexa_bridge_x_custom_event`
+with `type` set to `pushButton` for automation instead. It is fired on every push:
+
+```yaml
+triggers:
+  - trigger: event
+    event_type: nexa_bridge_x_custom_event
+    event_data:
+      device_id: <node id from the bridge>
+      type: pushButton
+```
+
+The node ID can be found by listening to `nexa_bridge_x_custom_event` in
+`Developer tools -> Events` while pushing the button.
+
 ## I'm still having issues. Help!
 
 Create a [new issue on github](https://github.com/andersevenrud/ha-nexa-bridge-x/issues/new)

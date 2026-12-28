@@ -29,7 +29,14 @@ from homeassistant.components.light import (
     ColorMode,
     ATTR_BRIGHTNESS
 )
-from .const import (DOMAIN, SENSOR_MAP, ENERGY_MAP, BINARY_MAP)
+from .const import (
+    DOMAIN,
+    SENSOR_MAP,
+    ENERGY_MAP,
+    BINARY_MAP,
+    CONF_LONG_NAMES,
+    DEFAULT_LONG_NAMES
+)
 from .nexa import (NexaNode, NexaNodeValueType)
 import logging
 
@@ -67,8 +74,17 @@ class NexaNodeEntity(NexaEntity):
     def __init__(self, node: NexaNode, coordinator: CoordinatorEntity) -> None:
         super().__init__(coordinator)
 
+        self._long_names = coordinator.config_entry.options.get(
+            CONF_LONG_NAMES,
+            DEFAULT_LONG_NAMES
+        )
+
+        name = str(node.name or node.id)
+        if self._long_names:
+            name = f"{coordinator.data.info.name} {name}"
+
         self._attr_device_info = DeviceInfo(
-            name=f"{coordinator.data.info.name} {node.name or node.id}",
+            name=name,
             via_device=(DOMAIN, coordinator.config_entry.entry_id),
             identifiers={
                 (DOMAIN, node.id)
@@ -85,7 +101,7 @@ class NexaDimmerEntity(NexaNodeEntity, LightEntity):
         _LOGGER.info("Found light %s: %s", node.id, node.name)
         super().__init__(node, coordinator)
         self.id = node.id
-        self._attr_name = "Light"
+        self._attr_name = "Light" if self._long_names else None
         self._attr_unique_id = f"dimmer_{node.id}"
 
     @callback
@@ -123,7 +139,7 @@ class NexaSwitchEntity(NexaNodeEntity, SwitchEntity):
         _LOGGER.info("Found switch %s: %s", node.id, node.name)
         super().__init__(node, coordinator)
         self.id = node.id
-        self._attr_name = "Switch"
+        self._attr_name = "Switch" if self._long_names else None
         self._attr_unique_id = f"switch_{node.id}"
 
     @callback
@@ -265,7 +281,7 @@ class NexaMediaPlayerEntity(NexaNodeEntity, MediaPlayerEntity):
         self.id = node.id
         self._attr_native_value = None
         self._attr_unique_id = f"media_player_{node.id}"
-        self._attr_name = node.name or node.id
+        self._attr_name = (node.name or node.id) if self._long_names else None
 
     @callback
     def _handle_coordinator_update(self) -> None:

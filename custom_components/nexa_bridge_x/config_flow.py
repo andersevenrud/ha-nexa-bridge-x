@@ -14,8 +14,13 @@ import httpx
 import voluptuous as vol
 
 from homeassistant.components import zeroconf
-from homeassistant.core import HomeAssistant
-from homeassistant.config_entries import ConfigFlow
+from homeassistant.core import HomeAssistant, callback
+from homeassistant.config_entries import (
+    ConfigEntry,
+    ConfigFlow,
+    OptionsFlow,
+    OptionsFlowWithReload,
+)
 from homeassistant.data_entry_flow import FlowResult
 from homeassistant.exceptions import HomeAssistantError
 
@@ -28,6 +33,8 @@ from .const import (
     DOMAIN,
     DEFAULT_USERNAME,
     DEFAULT_PASSWORD,
+    CONF_LONG_NAMES,
+    DEFAULT_LONG_NAMES,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -38,6 +45,12 @@ STEP_USER_DATA_SCHEMA = vol.Schema(
         vol.Required("username", default=DEFAULT_USERNAME): str,
         vol.Required("password", default=DEFAULT_PASSWORD): str,
         vol.Required("legacy", default=False): bool,
+    }
+)
+
+OPTIONS_SCHEMA = vol.Schema(
+    {
+        vol.Required(CONF_LONG_NAMES, default=DEFAULT_LONG_NAMES): bool,
     }
 )
 
@@ -69,6 +82,12 @@ class NexaBridgeXFlowHandler(ConfigFlow, domain=DOMAIN):
     _discovered_username: str | None = None
     _discovered_password: str | None = None
     _discovered_legacy: bool = False
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry: ConfigEntry) -> OptionsFlow:
+        """Get the options flow for this handler."""
+        return NexaBridgeXOptionsFlowHandler()
 
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
@@ -202,6 +221,25 @@ class NexaBridgeXFlowHandler(ConfigFlow, domain=DOMAIN):
         return self.async_create_entry(
             title=self._discovered_name,
             data=form
+        )
+
+
+class NexaBridgeXOptionsFlowHandler(OptionsFlowWithReload):
+    """Handle options for Nexa Bridge X."""
+
+    async def async_step_init(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        """Manage the options."""
+        if user_input is not None:
+            return self.async_create_entry(data=user_input)
+
+        return self.async_show_form(
+            step_id="init",
+            data_schema=self.add_suggested_values_to_schema(
+                OPTIONS_SCHEMA,
+                self.config_entry.options
+            )
         )
 
 

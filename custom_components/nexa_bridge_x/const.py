@@ -43,6 +43,12 @@ DEFAULT_USERNAME = "nexa"
 # Nexa API password
 DEFAULT_PASSWORD = "nexa"
 
+# Option for including bridge name and entity type in names
+CONF_LONG_NAMES = "long_names"
+
+# Include bridge name and entity type in names unless turned off
+DEFAULT_LONG_NAMES = True
+
 # Nexa API websocket port
 WS_PORT = 8887
 

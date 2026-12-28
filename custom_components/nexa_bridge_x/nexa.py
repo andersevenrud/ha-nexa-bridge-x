@@ -520,6 +520,15 @@ class NexaNode:
                 "type": "pushButton"
             }
 
+        # Remotes report True for on and False for off. Pressing the same button
+        # repeatedly does not change the entity state, so fire for every press.
+        if name == "notificationButton":
+            return {
+                "device_id": self.id,
+                "type": "button",
+                "value": new_value
+            }
+
         return None
 
     def get_binary_capabilities(self) -> list[str]:

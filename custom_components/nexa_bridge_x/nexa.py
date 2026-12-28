@@ -558,6 +558,7 @@ class NexaNode:
                 if current_value.name == new_value.name:
                     if is_newer_date(current_time, new_time):
                         current_value.value = new_value.value
+                        current_value.time = new_value.time
                         _LOGGER.debug("[%s] Updating '%s' from node -> %s", self.id, current_value.name, new_value.value)
                     else:
                         _LOGGER.debug("[%s] Ignoring '%s' from node ", self.id, current_value.name)

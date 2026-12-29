@@ -1,5 +1,11 @@
 # Changelog
 
+## [v1.15.0] - 2026-12-29
+### :sparkles: New Features
+- [`7afef62`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/7afef6261a66280bfb300ad8891358cea1eab307) - **i18n**: norwegian translations *(commit by [@andersevenrud](https://github.com/andersevenrud))*
+- [`eebc050`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/eebc05042b28affa3068ac4fabb86a799be8a4ec) - **i18n**: swedish translations *(commit by [@andersevenrud](https://github.com/andersevenrud))*
+
+
 ## [v1.14.0] - 2026-12-29
 ### :sparkles: New Features
 - [`909eb5b`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/909eb5b8cf096f376492b61b7fe2dde680bcc938) - add option for leaving bridge name and entity type out of names *(commit by [@carestad](https://github.com/carestad))*
@@ -538,3 +544,4 @@
 [v1.13.0]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.12.0...v1.13.0
 [v1.13.1]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.13.0...v1.13.1
 [v1.14.0]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.13.1...v1.14.0
+[v1.15.0]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.14.0...v1.15.0

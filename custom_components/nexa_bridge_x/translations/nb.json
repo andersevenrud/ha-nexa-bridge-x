@@ -1,0 +1,46 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Enheten er allerede konfigurert",
+            "reconfigure_successful": "Omkonfigureringen var vellykket"
+        },
+        "error": {
+            "cannot_connect": "Tilkobling mislyktes",
+            "invalid_auth": "Ugyldig godkjenning",
+            "unknown": "Uventet feil"
+        },
+        "step": {
+            "user": {
+                "data": {
+                    "host": "Vert",
+                    "password": "Passord",
+                    "username": "Brukernavn",
+                    "legacy": "Eldre bridge"
+                }
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Vert",
+                    "password": "Passord",
+                    "username": "Brukernavn",
+                    "legacy": "Eldre bridge"
+                }
+            },
+            "discovery_confirm": {
+                "description": "Vil du sette opp {host}?"
+            }
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "long_names": "Inkluder bridge-navn og entitetstype i navn"
+                },
+                "data_description": {
+                    "long_names": "Når dette er slått av, får «Nexa Bridge X Kjøkken Switch» navnet «Kjøkken». Eksisterende entitets-ID-er endres ikke."
+                }
+            }
+        }
+    }
+}

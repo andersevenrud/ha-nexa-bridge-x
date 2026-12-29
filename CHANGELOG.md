@@ -1,5 +1,10 @@
 # Changelog
 
+## [v1.14.0] - 2026-12-29
+### :sparkles: New Features
+- [`909eb5b`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/909eb5b8cf096f376492b61b7fe2dde680bcc938) - add option for leaving bridge name and entity type out of names *(commit by [@carestad](https://github.com/carestad))*
+
+
 ## [v1.13.1] - 2026-12-28
 ### :bug: Bug Fixes
 - [`1ef9214`](https://github.com/andersevenrud/ha-nexa-bridge-x/commit/1ef92149c6e68f3f2d56db0a1877b8ebbe4a2a09) - **config_flow**: distinguish connection errors from invalid auth *(commit by [@andersevenrud](https://github.com/andersevenrud))*
@@ -532,3 +537,4 @@
 [v1.12.0]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.11.0...v1.12.0
 [v1.13.0]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.12.0...v1.13.0
 [v1.13.1]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.13.0...v1.13.1
+[v1.14.0]: https://github.com/andersevenrud/ha-nexa-bridge-x/compare/v1.13.1...v1.14.0

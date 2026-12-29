@@ -1,4 +1,5 @@
 {
   "name": "Nexa Bridge X",
+  "homeassistant": "2026.8.0",
   "country": ["NO", "SE", "DK", "FI"]
 }

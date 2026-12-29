@@ -1,0 +1,46 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Enheten är redan konfigurerad",
+            "reconfigure_successful": "Omkonfigureringen lyckades"
+        },
+        "error": {
+            "cannot_connect": "Det gick inte att ansluta",
+            "invalid_auth": "Ogiltig autentisering",
+            "unknown": "Oväntat fel"
+        },
+        "step": {
+            "user": {
+                "data": {
+                    "host": "Värd",
+                    "password": "Lösenord",
+                    "username": "Användarnamn",
+                    "legacy": "Äldre bridge"
+                }
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Värd",
+                    "password": "Lösenord",
+                    "username": "Användarnamn",
+                    "legacy": "Äldre bridge"
+                }
+            },
+            "discovery_confirm": {
+                "description": "Vill du konfigurera {host}?"
+            }
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "long_names": "Inkludera bridge-namn och entitetstyp i namn"
+                },
+                "data_description": {
+                    "long_names": "När detta är avstängt får ”Nexa Bridge X Kök Switch” namnet ”Kök”. Befintliga entitets-ID:n ändras inte."
+                }
+            }
+        }
+    }
+}
